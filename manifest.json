@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Beast Academy Mastery Tracker",
+  "version": "0.28",
+  "description": "Adds mastery scoring columns (Status, Avg score, Best Time) to Beast Academy chapter progress tables. Reads data from React's fiber tree — no extra HTTP requests.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://beastacademy.com/*"],
+  "action": {
+    "default_title": "BA Mastery Tracker v0.28",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16":  "icons/icon16.png",
+      "48":  "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://beastacademy.com/*"],
+      "js": ["page_extract.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://beastacademy.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16":  "icons/icon16.png",
+    "48":  "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Beast Academy · Mastery Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Page header -->
+  <div class="page-header">
+    <div class="logo">
+      <div class="logo-badge">BA</div>
+      <div class="logo-text">
+        <span class="logo-eyebrow">AoPS · Beast Academy</span>
+        <span class="logo-title">Mastery <span>Tracker</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- White card -->
+  <div class="card">
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <span class="toolbar-label">Student</span>
+      <input type="text" id="student-id" placeholder="123456" />
+      <div class="toolbar-sep"></div>
+      <span class="toolbar-label">Level</span>
+      <select id="level-select">
+        <option value="">— pick —</option>
+        <option value="L1">Level 1</option>
+        <option value="L2">Level 2</option>
+        <option value="L3">Level 3</option>
+        <option value="L4">Level 4</option>
+        <option value="L5">Level 5</option>
+      </select>
+      <span class="toolbar-label">Chapter</span>
+      <select id="chapter-select" disabled>
+        <option value="">— pick level first —</option>
+      </select>
+      <div class="toolbar-sep"></div>
+      <span class="toolbar-label">Mastery&nbsp;%</span>
+      <input type="number" id="threshold" value="83.2" min="0" max="100" step="0.1" />
+      <span class="toolbar-label">Last&nbsp;N</span>
+      <input type="number" id="last-n" value="3" min="1" max="20" step="1" />
+      <button class="btn" id="run-btn">Run Report</button>
+    </div>
+
+    <!-- Status -->
+    <div id="status-bar"></div>
+
+    <!-- Summary stats -->
+    <div id="summary">
+      <div class="stat">
+        <span class="stat-value green" id="sum-mastered">—</span>
+        <span class="stat-label">Mastered</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="sum-total">—</span>
+        <span class="stat-label">Lessons</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="sum-pct">—</span>
+        <span class="stat-label">Complete</span>
+      </div>
+      <div class="summary-progress">
+        <div class="progress-labels">
+          <span id="sum-thresh"></span>
+          <span id="sum-lastn-note"></span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="sum-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter heading -->
+    <div class="chapter-heading" id="chapter-heading" style="display:none">
+      <span class="chapter-badge" id="chapter-badge">L2</span>
+      <span class="chapter-name" id="chapter-title">Chapter</span>
+      <span class="chapter-id-note" id="chapter-meta"></span>
+    </div>
+
+    <!-- Results table -->
+    <div id="results-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Status</th>
+            <th>Lesson</th>
+            <th>Recent Attempts</th>
+            <th>Avg Score</th>
+            <th class="col-att th-center">Attempts</th>
+            <th class="col-fastest">Fastest</th>
+            <th class="col-total">Total Pts</th>
+            <th class="col-date">Last Played</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+
+    <!-- Empty state -->
+    <div id="empty">
+      <strong>No results yet.</strong>
+      Select a level and chapter above, then click <em>Run Report</em>.
+    </div>
+
+  </div><!-- .card -->
+
+</div>
+
+<footer>Beast Academy Mastery Tracker &nbsp;·&nbsp; Uses your active beastacademy.com session</footer>
+
+<script type="module" src="dashboard.js"></script>
+</body>
+</html>
