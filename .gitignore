@@ -15,3 +15,6 @@ node_modules/
 # Chrome extension packaging artifacts
 *.crx
 *.pem
+
+# Local student report screenshots
+/Screenshot*.png

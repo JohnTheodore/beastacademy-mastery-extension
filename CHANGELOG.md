@@ -2,6 +2,30 @@
 
 All notable changes to this project are documented here.
 
+## [0.29.0] — 2026-12-27
+
+**Perfect Square Bubbles and other game lessons now use their own scoring data.**
+Missing scores appear as a dash. The average still uses recent completed attempts,
+so it can differ from the most recent play.
+
+### Changes
+
+- Shared score calculations, chapter IDs, settings defaults and API access across views.
+- Prevented repeated table redraws and discarded stale requests after chapter switches.
+- Added popup validation, a dashboard shortcut and keyboard-accessible help.
+- Removed the empty background worker and external font requests.
+- Preserved saved preferences and standardized the default mastery threshold at 85%.
+- Added unit and Chromium tests and a reproducible ZIP with a SHA-256 checksum.
+
+### Install or update
+
+Download **beastacademy-mastery-extension.zip** from the release assets and
+extract it. Open `brave://extensions` or `chrome://extensions`, enable
+**Developer mode** and choose **Load unpacked**. Select the extracted folder
+containing `manifest.json`. If already installed, replace the contents of the
+existing extension folder, click **Reload** on the extension and refresh the
+report tab. GitHub installations require manual updates.
+
 ## [0.28] — 2026-03-16
 
 ### Changed

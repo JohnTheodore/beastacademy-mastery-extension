@@ -1,0 +1,14 @@
+{
+  "name": "beastacademy-mastery-extension",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "node --test test/browser/*.test.mjs",
+    "check": "npm test && npm run test:browser",
+    "package": "python3 scripts/package.py"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

@@ -1,38 +1,54 @@
 {
   "manifest_version": 3,
   "name": "Beast Academy Mastery Tracker",
-  "version": "0.28",
-  "description": "Adds mastery scoring columns (Status, Avg score, Best Time) to Beast Academy chapter progress tables. Reads data from React's fiber tree — no extra HTTP requests.",
-  "permissions": ["storage"],
-  "host_permissions": ["https://beastacademy.com/*"],
+  "version": "0.29.0",
+  "description": "Adds mastery, average scores and best times to Beast Academy chapter progress reports.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://beastacademy.com/*"
+  ],
   "action": {
-    "default_title": "BA Mastery Tracker v0.28",
+    "default_title": "Beast Academy Mastery Tracker",
     "default_popup": "popup.html",
     "default_icon": {
-      "16":  "icons/icon16.png",
-      "48":  "icons/icon48.png",
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
       "128": "icons/icon128.png"
     }
   },
-  "background": {
-    "service_worker": "background.js"
-  },
   "content_scripts": [
     {
-      "matches": ["https://beastacademy.com/*"],
-      "js": ["page_extract.js"],
+      "matches": [
+        "https://beastacademy.com/*"
+      ],
+      "js": [
+        "progress/page-bridge.js"
+      ],
       "run_at": "document_idle",
       "world": "MAIN"
     },
     {
-      "matches": ["https://beastacademy.com/*"],
-      "js": ["content.js"],
-      "run_at": "document_idle"
+      "matches": [
+        "https://beastacademy.com/*"
+      ],
+      "js": [
+        "shared/config.js",
+        "shared/scoring.js",
+        "shared/reports.js",
+        "progress/view.js",
+        "progress/content.js"
+      ],
+      "run_at": "document_idle",
+      "css": [
+        "progress/progress.css"
+      ]
     }
   ],
   "icons": {
-    "16":  "icons/icon16.png",
-    "48":  "icons/icon48.png",
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   }
 }

@@ -4,9 +4,6 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Beast Academy · Mastery Tracker</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="dashboard.css" />
 </head>
 <body>
@@ -27,33 +24,26 @@
   <div class="card">
 
     <!-- Toolbar -->
-    <div class="toolbar">
-      <span class="toolbar-label">Student</span>
-      <input type="text" id="student-id" placeholder="123456" />
+    <form class="toolbar" id="report">
+      <label class="toolbar-label" for="student-id">Student</label>
+      <input type="text" id="student-id" inputmode="numeric" pattern="[0-9]+" required placeholder="Student ID" />
       <div class="toolbar-sep"></div>
-      <span class="toolbar-label">Level</span>
-      <select id="level-select">
-        <option value="">— pick —</option>
-        <option value="L1">Level 1</option>
-        <option value="L2">Level 2</option>
-        <option value="L3">Level 3</option>
-        <option value="L4">Level 4</option>
-        <option value="L5">Level 5</option>
-      </select>
-      <span class="toolbar-label">Chapter</span>
-      <select id="chapter-select" disabled>
+      <label class="toolbar-label" for="level-select">Level</label>
+      <select id="level-select" required></select>
+      <label class="toolbar-label" for="chapter-select">Chapter</label>
+      <select id="chapter-select" required disabled>
         <option value="">— pick level first —</option>
       </select>
       <div class="toolbar-sep"></div>
-      <span class="toolbar-label">Mastery&nbsp;%</span>
-      <input type="number" id="threshold" value="83.2" min="0" max="100" step="0.1" />
-      <span class="toolbar-label">Last&nbsp;N</span>
-      <input type="number" id="last-n" value="3" min="1" max="20" step="1" />
-      <button class="btn" id="run-btn">Run Report</button>
-    </div>
+      <label class="toolbar-label" for="threshold">Mastery&nbsp;%</label>
+      <input type="number" id="threshold" required min="1" max="100" step="0.1" />
+      <label class="toolbar-label" for="last-n">Last&nbsp;N</label>
+      <input type="number" id="last-n" required min="1" max="20" step="1" />
+      <button class="btn" id="run-btn" type="submit" disabled>Run Report</button>
+    </form>
 
     <!-- Status -->
-    <div id="status-bar"></div>
+    <div id="status-bar" role="status"></div>
 
     <!-- Summary stats -->
     <div id="summary">
@@ -109,7 +99,7 @@
     <!-- Empty state -->
     <div id="empty">
       <strong>No results yet.</strong>
-      Select a level and chapter above, then click <em>Run Report</em>.
+      This chapter has no recorded lessons.
     </div>
 
   </div><!-- .card -->
@@ -118,6 +108,9 @@
 
 <footer>Beast Academy Mastery Tracker &nbsp;·&nbsp; Uses your active beastacademy.com session</footer>
 
+<script src="shared/config.js"></script>
+<script src="shared/scoring.js"></script>
+<script src="shared/reports.js"></script>
 <script type="module" src="dashboard.js"></script>
 </body>
 </html>

@@ -1,75 +1,48 @@
-// popup.js
+'use strict';
 
-const PROGRESS_URL_PATTERN = /beastacademy\.com\/parent\/students\/\d+\/progress\/\d+\/\d+/;
+const get = id => document.getElementById(id);
 
-async function getCurrentTab() {
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  return tab;
-}
-
-async function loadSettings() {
-  return new Promise(resolve => {
-    chrome.storage.sync.get(
-      { masteryPct: 83, lastN: 3, minAttempts: 3 },
-      resolve
-    );
-  });
-}
-
-async function saveSettings(settings) {
-  return new Promise(resolve => {
-    chrome.storage.sync.set(settings, resolve);
-  });
+function notify(message, error = false) {
+  get('savedFlash').classList.toggle('error', error);
+  get('savedFlash').textContent = message;
 }
 
 async function init() {
-  const settings = await loadSettings();
-  document.getElementById("masteryPct").value  = settings.masteryPct;
-  document.getElementById("lastN").value        = settings.lastN;
-  document.getElementById("minAttempts").value  = settings.minAttempts;
+  get('version').textContent = 'v' + chrome.runtime.getManifest().version;
+  const [settings, [tab]] = await Promise.all([
+    BAConfig.loadSettings(),
+    chrome.tabs.query({ active: true, currentWindow: true }),
+  ]);
+  for (const [key, value] of Object.entries(settings)) get(key).value = value;
 
-  const tab = await getCurrentTab();
-  const onBAPage = tab?.url && PROGRESS_URL_PATTERN.test(tab.url);
+  const active = Boolean(BAConfig.chapterRoute(tab?.url));
+  get('statusDot').classList.add(active ? 'active' : 'inactive');
+  get('statusText').textContent = active
+    ? 'Active on this progress page' : 'Open a Beast Academy chapter report';
+  get('btnRefresh').disabled = !active;
+  get('btnSave').disabled = false;
 
-  const dot  = document.getElementById("statusDot");
-  const text = document.getElementById("statusText");
-
-  if (onBAPage) {
-    dot.className  = "dot active";
-    text.textContent = "Active on this progress page";
-  } else {
-    dot.className  = "dot inactive";
-    text.textContent = "Navigate to a BA progress page";
-  }
-
-  document.getElementById("btnRefresh").disabled = !onBAPage;
-
-  // Save button
-  document.getElementById("btnSave").addEventListener("click", async () => {
-    const newSettings = {
-      masteryPct:  parseInt(document.getElementById("masteryPct").value, 10),
-      lastN:       parseInt(document.getElementById("lastN").value, 10),
-      minAttempts: parseInt(document.getElementById("minAttempts").value, 10),
-    };
-    await saveSettings(newSettings);
-
-    const flash = document.getElementById("savedFlash");
-    flash.classList.add("show");
-    setTimeout(() => flash.classList.remove("show"), 1800);
-
-    // If on BA page, trigger a re-injection with new settings
-    if (onBAPage && tab?.id) {
-      chrome.tabs.sendMessage(tab.id, { type: "BA_REINJECT" });
+  get('settings').addEventListener('submit', async event => {
+    event.preventDefault();
+    const values = {};
+    for (const key of Object.keys(settings)) values[key] = get(key).valueAsNumber;
+    try {
+      await chrome.storage.sync.set(values);
+      notify('Settings saved');
+    } catch {
+      notify('Could not save settings. Try again.', true);
     }
   });
-
-  // Re-inject button
-  document.getElementById("btnRefresh").addEventListener("click", async () => {
-    if (tab?.id) {
-      chrome.tabs.sendMessage(tab.id, { type: "BA_REINJECT" });
-      window.close();
+  get('settings').addEventListener('input', () => notify(''));
+  get('btnRefresh').onclick = async () => {
+    try {
+      const reply = await chrome.tabs.sendMessage(tab.id, { type: 'BA_REINJECT' });
+      if (reply?.active) window.close();
+      else notify('Open a chapter report first.', true);
+    } catch {
+      notify('Reload the Beast Academy tab and try again.', true);
     }
-  });
+  };
 }
 
-init();
+init().catch(() => notify('Could not load extension settings.', true));
